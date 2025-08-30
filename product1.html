@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>How to Layer Necklaces like a Stylist — Nazma Fashions</title>
+    <meta
+      name="description"
+      content="A detailed styling guide from Nazma Fashions — layering necklaces, care tips, and styling ideas."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&family=Playfair+Display:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0b0c;
+        --surface: #121214;
+        --text: #f3f3f5;
+        --muted: #b9bcc6;
+        --brand: #d4a373;
+        --accent: #8bd3dd;
+        --radius: 14px;
+        --content-max: 900px;
+      }
+      [data-theme="light"] {
+        --bg: #faf8f6;
+        --surface: #fff;
+        --text: #141416;
+        --muted: #5e616b;
+        --brand: #a67c52;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto,
+          sans-serif;
+        background: radial-gradient(
+            1200px 700px at 80% -10%,
+            rgba(212, 163, 115, 0.06),
+            transparent 60%
+          ),
+          var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      .container {
+        width: min(1120px, 92vw);
+        margin: 0 auto;
+        padding: 28px 0;
+      }
+
+      /* Header */
+      .topbar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--brand), #f2dec4);
+        display: grid;
+        place-items: center;
+        color: #111;
+        font-weight: 800;
+      }
+      .brand__logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        overflow: hidden; /* ensures PNG respects rounded corners */
+        box-shadow: var(--shadow-1);
+        display: grid;
+        place-items: center;
+        background: none; /* remove gradient since we now use PNG */
+      }
+
+      .brand__logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* scales logo nicely */
+        display: block;
+      }
+
+      .brand {
+        font-weight: 800;
+      }
+      .tag {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* Post header */
+      .post-hero {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin: 28px 0 32px;
+        align-items: start;
+      }
+      .kicker {
+        display: inline-block;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: color-mix(in oklab, var(--brand), transparent 85%);
+        color: var(--brand);
+        font-weight: 700;
+        font-size: 12px;
+      }
+      h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(28px, 4vw, 44px);
+        line-height: 1.05;
+        margin: 6px 0;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 13px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .hero-grid {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      /* Content area */
+      .post-main {
+        max-width: var(--content-max);
+        margin: 18px auto;
+        padding: 18px;
+        background: var(--surface);
+        border: 1px solid color-mix(in oklab, var(--text), transparent 92%);
+        border-radius: var(--radius);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      }
+      .lead {
+        color: var(--muted);
+        font-size: 17px;
+        margin-bottom: 18px;
+      }
+
+      /* Image gallery: handles dynamic 1-4 images of any size */
+      .gallery {
+        display: grid;
+        gap: 12px;
+        margin: 10px 0 18px;
+      }
+      .gallery img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+        display: block;
+      }
+      /* layout patterns */
+      .gallery.cols-1 {
+        grid-template-columns: 1fr;
+      }
+      .gallery.cols-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .gallery.cols-3 {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 300px;
+      }
+      .gallery.cols-3 .item-large {
+        grid-row: span 2;
+      }
+      .gallery.cols-4 {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 220px;
+      }
+
+      /* content text */
+      .content p {
+        color: var(--muted);
+        line-height: 1.8;
+        margin: 12px 0;
+      }
+      .content h3 {
+        font-size: 20px;
+        margin: 18px 0 8px;
+      }
+      .blockquote {
+        border-left: 3px solid var(--brand);
+        padding-left: 12px;
+        color: var(--text);
+        background: linear-gradient(90deg, transparent, #0000);
+        border-radius: 6px;
+        padding: 12px;
+        margin: 14px 0;
+      }
+
+      /* read-next / footer */
+      .read-next {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 22px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        background: linear-gradient(135deg, var(--brand), #f6e5cf);
+        color: #111;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 0;
+        font-weight: 700;
+      }
+      .ghost {
+        background: transparent;
+        border: 1px solid color-mix(in oklab, var(--text), transparent 85%);
+        padding: 8px 12px;
+        border-radius: 999px;
+      }
+
+      /* lightbox overlay */
+      .lb {
+        position: fixed;
+        inset: 0;
+        display: none;
+        place-items: center;
+        z-index: 9999;
+        background: rgba(0, 0, 0, 0.85);
+      }
+      .lb.show {
+        display: grid;
+      }
+      .lb img {
+        max-width: 92%;
+        max-height: 86%;
+        object-fit: contain;
+        border-radius: 10px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      }
+      .lb .close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: #fff;
+        border-radius: 999px;
+        padding: 8px;
+        cursor: pointer;
+      }
+      .lb .nav {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        top: 50%;
+        display: flex;
+        justify-content: space-between;
+        color: #fff;
+        font-size: 36px;
+        pointer-events: none;
+      }
+      .lb .nav button {
+        background: transparent;
+        border: 0;
+        color: #fff;
+        pointer-events: all;
+        cursor: pointer;
+        padding: 6px;
+      }
+      /* Footer */
+      footer {
+        padding: 40px 0 60px;
+        border-top: 1px solid color-mix(in oklab, var(--text), transparent 90%);
+        background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.15));
+      }
+      .f-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 26px;
+      }
+      .f-col h4 {
+        margin: 0 0 10px;
+      }
+      .subtle {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* Back to top */
+      .to-top {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        padding: 12px 16px;
+        border-radius: 999px;
+        background: var(--elev);
+        border: 1px solid color-mix(in oklab, var(--text), transparent 85%);
+        box-shadow: var(--shadow-1);
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+        transition: 0.3s;
+      }
+      .to-top.show {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      /* Reveal animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .reveal.show {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* responsive */
+      @media (max-width: 900px) {
+        .post-main {
+          padding: 16px;
+        }
+        .gallery.cols-3 .item-large {
+          grid-row: span 1;
+        }
+        .gallery.cols-3 {
+          grid-template-columns: 1fr;
+        }
+        .gallery.cols-4 {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <!-- <div class="logo">NF</div> -->
+        <div class="brand__logo" aria-hidden="true">
+          <img src="products/product1.png" alt="Brand Logo" />
+        </div>
+        <div>
+          <div class="brand">Nazma Fashions</div>
+          <div class="tag">Crafted for You, Inspired by Stars</div>
+        </div>
+      </header>
+
+      <main class="post-hero" role="main">
+        <div>
+          <span class="kicker">Jewellery • Styling</span>
+          <h1>How to Layer Necklaces like a Stylist</h1>
+          <div class="meta">
+            <span>By Team Nazma</span> •
+            <time datetime="2025-08-25">Aug 25, 2025</time> •
+            <span>3 min read</span>
+          </div>
+        </div>
+
+        <!-- small actions -->
+        <div
+          style="
+            margin-left: auto;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+          "
+        >
+          <a class="ghost" href="index.html">← Back</a>
+          <button class="btn" onclick="window.print()">Print</button>
+        </div>
+      </main>
+
+      <article class="post-main" aria-labelledby="post-title">
+        <p class="lead">
+          Necklace layering is an art — mixing lengths, textures and focal
+          pieces creates a look that feels curated and effortless. This guide
+          helps you pick the right pieces and place them for maximum impact.
+        </p>
+
+        <!-- ===== DYNAMIC GALLERY =====
+           To render images, add <div class="gallery" data-images="assets/earring1.jpg,assets/earring2.jpg">.
+           The JS will parse and create the grid (supports 1-4 images).
+      -->
+        <div
+          id="galleryArea"
+          class="gallery cols-3"
+          data-images="./products/product1.png"
+        ></div>
+
+        <div class="content">
+          <h3>1. Start with a strong base</h3>
+          <p>
+            Begin with a close-to-neck chain (choker or shorter chain). This
+            anchors the stack and keeps longer chains from tangling.
+          </p>
+
+          <h3>2. Add texture & contrast</h3>
+          <p>
+            Mix thin chains with a textured piece (beads, coin pendant, or rope
+            chain). The contrast adds depth and visual interest.
+          </p>
+
+          <blockquote class="blockquote">
+            Tip: Use a small clasp extender on the shortest chain to get the
+            spacing right — it’s the small tweaks that look deliberate.
+          </blockquote>
+
+          <h3>3. Focal piece matters</h3>
+          <p>
+            Choose one statement pendant or charm as the focal point. Place it
+            on the longest chain so it sits away from the neckline and becomes
+            the eye-catcher.
+          </p>
+
+          <h3>4. Finishing & care</h3>
+          <p>
+            When storing layered looks, hang them separately or use necklace
+            cards to avoid tangles. For plated jewelry, avoid perfume/contact
+            with water to extend shine.
+          </p>
+
+          <p style="margin-top: 18px; color: var(--muted)">
+            We crafted these looks using Nazma’s curated pieces — shop similar
+            styles on our store. Want a custom stack? Contact us for styling
+            assistance.
+          </p>
+
+          <div class="read-next">
+            <a class="ghost" href="index.html#stories">More stories</a>
+            <a class="btn" href="#galleryArea">View gallery</a>
+          </div>
+        </div>
+      </article>
+
+      <footer style="margin: 26px 0; color: var(--muted); text-align: center">
+        © <span id="yr"></span> Nazma Fashions — Crafted for You, Inspired by
+        Stars
+      </footer>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="lb" aria-hidden="true">
+      <div
+        class="close"
+        role="button"
+        aria-label="close"
+        onclick="hideLB()"
+        style="
+          position: absolute;
+          top: 20px;
+          right: 22px;
+          background: #fff;
+          border-radius: 999px;
+          padding: 8px;
+          cursor: pointer;
+        "
+      >
+        ✕
+      </div>
+      <div class="nav">
+        <button aria-label="previous" onclick="prevLB()">‹</button>
+        <button aria-label="next" onclick="nextLB()">›</button>
+      </div>
+      <img id="lbImg" src="" alt="Expanded image" />
+    </div>
+    <footer>
+      <div class="container f-grid">
+        <div class="f-col">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              margin-bottom: 10px;
+            "
+          >
+            <!-- <div class="brand__logo">NF</div> -->
+            <div class="brand__logo" aria-hidden="true">
+              <img src="products/product1.png" alt="Brand Logo" />
+            </div>
+            <div>
+              <div class="brand__name">Nazma Fashions</div>
+              <div class="tagline">Crafted for You, Inspired by Stars</div>
+            </div>
+          </div>
+          <p class="subtle">
+            © <span id="year"></span> Nazma Fashions. All rights reserved.
+          </p>
+        </div>
+        <div class="f-col">
+          <h4>Explore</h4>
+          <div class="subtle" style="display: grid; gap: 8px">
+            <a href="#featured">Featured</a>
+            <a href="#stories">Stories</a>
+            <a href="#newsletter">Newsletter</a>
+            <a href="#shop">Shop</a>
+          </div>
+        </div>
+        <div class="f-col">
+          <h4>Contact</h4>
+          <div class="subtle" style="display: grid; gap: 8px">
+            <a href="mailto:hello@nazmafashions.com">hello@nazmafashions.com</a>
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // set year
+      document.getElementById("yr").textContent = new Date().getFullYear();
+
+      // ---------- Dynamic gallery builder ----------
+      // Finds gallery container(s) with data-images attribute and builds responsive layout.
+      (function () {
+        const gallery = document.getElementById("galleryArea");
+        if (!gallery) return;
+        const data = gallery.getAttribute("data-images") || "";
+        const imgs = data
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const count = Math.min(imgs.length, 4); // support 1 - 4
+        // choose layout classes based on count
+        gallery.classList.remove("cols-1", "cols-2", "cols-3", "cols-4");
+        if (count === 0) gallery.classList.add("cols-1");
+        else if (count === 1) gallery.classList.add("cols-1");
+        else if (count === 2) gallery.classList.add("cols-2");
+        else if (count === 3) gallery.classList.add("cols-3");
+        else gallery.classList.add("cols-4");
+
+        // clear existing
+        gallery.innerHTML = "";
+        // create items
+        imgs.slice(0, 4).forEach((src, i) => {
+          const div = document.createElement("div");
+          div.className = "item item-" + (i + 1);
+          // if 3 images, make first itemlarge for a nicer composition
+          if (count === 3 && i === 0) div.classList.add("item-large");
+          const img = document.createElement("img");
+          img.loading = "lazy";
+          img.src = src;
+          img.alt = "Nazma product image " + (i + 1);
+          img.addEventListener("click", () => showLB(i));
+          div.appendChild(img);
+          gallery.appendChild(div);
+        });
+      })();
+
+      // ---------- Lightbox ----------
+      let lbIndex = 0;
+      let lbImages = [];
+      function refreshLBImages() {
+        lbImages = Array.from(
+          document.querySelectorAll("#galleryArea img")
+        ).map((i) => i.src);
+      }
+      refreshLBImages();
+
+      function showLB(i) {
+        refreshLBImages();
+        lbIndex = i;
+        const lb = document.getElementById("lightbox");
+        const img = document.getElementById("lbImg");
+        img.src = lbImages[lbIndex] || "";
+        lb.classList.add("show");
+        lb.setAttribute("aria-hidden", "false");
+      }
+      function hideLB() {
+        document.getElementById("lightbox").classList.remove("show");
+        document.getElementById("lightbox").setAttribute("aria-hidden", "true");
+      }
+      function prevLB() {
+        refreshLBImages();
+        lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length;
+        document.getElementById("lbImg").src = lbImages[lbIndex];
+      }
+      function nextLB() {
+        refreshLBImages();
+        lbIndex = (lbIndex + 1) % lbImages.length;
+        document.getElementById("lbImg").src = lbImages[lbIndex];
+      }
+
+      // keyboard nav
+      document.addEventListener("keydown", (e) => {
+        const lb = document.getElementById("lightbox");
+        if (!lb.classList.contains("show")) return;
+        if (e.key === "ArrowLeft") prevLB();
+        if (e.key === "ArrowRight") nextLB();
+        if (e.key === "Escape") hideLB();
+      });
+    </script>
+  </body>
+</html>

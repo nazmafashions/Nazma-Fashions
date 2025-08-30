@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nazma Fashions — Blog</title>
+    <meta
+      name="description"
+      content="Nazma Fashions Blog — Crafted for You, Inspired by Stars. Stories on fashion, jewellery, and home décor."
+    />
+    <meta name="theme-color" content="#111111" />
+    <meta property="og:title" content="Nazma Fashions — Blog" />
+    <meta
+      property="og:description"
+      content="Crafted for You, Inspired by Stars."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/og-image.jpg" />
+    <meta property="og:url" content="https://example.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&family=Playfair+Display:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0b0c;
+        --surface: #121214;
+        --elev: #1a1a1d;
+        --text: #f3f3f5;
+        --muted: #b9bcc6;
+        --brand: #d4a373; /* warm luxe gold */
+        --brand-2: #eed9c4;
+        --accent: #8bd3dd;
+        --radius-xl: 22px;
+        --radius-lg: 16px;
+        --radius-md: 12px;
+        --shadow-1: 0 10px 30px rgba(0, 0, 0, 0.35);
+        --shadow-2: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+      [data-theme="light"] {
+        --bg: #faf8f6;
+        --surface: #ffffff;
+        --elev: #f3efe9;
+        --text: #141416;
+        --muted: #5e616b;
+        --brand: #a67c52;
+        --brand-2: #6e4f34;
+        --accent: #0ea5a8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+          Cantarell, Noto Sans, sans-serif;
+        color: var(--text);
+        background: radial-gradient(
+            1200px 700px at 80% -10%,
+            rgba(212, 163, 115, 0.15),
+            transparent 60%
+          ),
+          radial-gradient(
+            800px 600px at -10% 50%,
+            rgba(142, 211, 221, 0.08),
+            transparent 60%
+          ),
+          var(--bg);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        width: min(1120px, 92vw);
+        margin-inline: auto;
+      }
+
+      /* Top progress bar */
+      .progress {
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--brand), var(--accent));
+        transform: scaleX(0);
+        transform-origin: left;
+        z-index: 50;
+      }
+
+      /* Navbar */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        backdrop-filter: saturate(1.2) blur(10px);
+        background: color-mix(in oklab, var(--bg), transparent 65%);
+        border-bottom: 1px solid
+          color-mix(in oklab, var(--text), transparent 90%);
+      }
+      .nav-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      /* .brand__logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        box-shadow: var(--shadow-1);
+        display: grid;
+        place-items: center;
+        color: #111;
+        font-weight: 800;
+      } */
+      .brand__logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        overflow: hidden; /* ensures PNG respects rounded corners */
+        box-shadow: var(--shadow-1);
+        display: grid;
+        place-items: center;
+        background: none; /* remove gradient since we now use PNG */
+      }
+
+      .brand__logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* scales logo nicely */
+        display: block;
+      }
+
+      .brand__name {
+        font-weight: 800;
+        letter-spacing: 0.6px;
+      }
+      .tagline {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .nav-links {
+        display: flex;
+        gap: 22px;
+        align-items: center;
+      }
+      .nav-links a {
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid color-mix(in oklab, var(--text), transparent 88%);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        color: #111;
+        font-weight: 700;
+      }
+      .ghost {
+        background: transparent;
+        color: var(--text);
+        border-color: color-mix(in oklab, var(--text), transparent 85%);
+      }
+      .menu-btn {
+        display: none;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        padding: 64px 0 32px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 32px;
+        align-items: center;
+      }
+      .eyebrow {
+        display: inline-block;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: color-mix(in oklab, var(--brand), transparent 85%);
+        color: var(--brand);
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.6px;
+      }
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(32px, 4vw + 12px, 64px);
+        line-height: 1.1;
+        margin: 14px 0 16px;
+      }
+      .hero p {
+        color: var(--muted);
+        font-size: clamp(14px, 1.2vw + 10px, 18px);
+      }
+      .hero-card {
+        background: var(--surface);
+        border: 1px solid color-mix(in oklab, var(--text), transparent 90%);
+        border-radius: var(--radius-xl);
+        padding: 18px;
+        box-shadow: var(--shadow-2);
+      }
+      /* .hero-img {
+        aspect-ratio: 16/10;
+        width: 100%;
+        border-radius: 16px;
+        background: linear-gradient(
+          135deg,
+          color-mix(in oklab, var(--brand), transparent 60%),
+          color-mix(in oklab, var(--accent), transparent 65%)
+        );
+        display: grid;
+        place-items: center;
+        color: #111;
+        font-weight: 800;
+      } */
+      .hero-img {
+        width: 100%;
+        height: 450px; /* you can adjust this depending on design */
+        overflow: hidden;
+        border-radius: 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f5f5f5;
+      }
+
+      .hero-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* fills the box while cropping */
+        border-radius: 16px;
+      }
+
+      .hero-meta {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 12px;
+      }
+
+      /* Featured Post */
+      /* .featured {
+        margin: 40px 0;
+      }
+      .feature-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 26px;
+      } */
+      .featured {
+        display: flex;
+        justify-content: center; /* centers content horizontally */
+        padding: 60px 20px; /* breathing space */
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr; /* article + sidebar */
+        gap: 30px;
+        max-width: 1200px; /* keeps content centered instead of spanning full screen */
+        width: 100%;
+      }
+
+      .chip {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid color-mix(in oklab, var(--text), transparent 86%);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid color-mix(in oklab, var(--text), transparent 90%);
+        border-radius: var(--radius-lg);
+        padding: 18px;
+        box-shadow: var(--shadow-1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+      }
+      .cover {
+        width: 100%;
+        aspect-ratio: 16/9;
+        border-radius: 14px;
+        background: #222;
+        object-fit: cover;
+      }
+      .title {
+        font-size: clamp(20px, 1.4vw + 12px, 28px);
+        line-height: 1.25;
+        margin: 10px 0 6px;
+        font-weight: 800;
+      }
+      .excerpt {
+        color: var(--muted);
+      }
+
+      /* Posts grid */
+      /* .posts {
+        margin: 18px 0 60px;
+      }
+       */
+      /* Center posts container */
+      .posts.container {
+        display: flex;
+        justify-content: center; /* centers the grid horizontally */
+      }
+
+      /* Limit width of the posts grid */
+      .posts.container .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        max-width: 1200px; /* keeps content from stretching too wide */
+        width: 100%;
+      }
+      .posts .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      .meta {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 8px;
+      }
+
+      /* Newsletter */
+      /* .newsletter {
+        position: relative;
+        background: linear-gradient(
+          135deg,
+          color-mix(in oklab, var(--brand), transparent 80%),
+          color-mix(in oklab, var(--accent), transparent 85%)
+        );
+        border: 1px solid color-mix(in oklab, var(--text), transparent 85%);
+        border-radius: 28px;
+        padding: 28px;
+        margin: 10px 0 60px;
+      }*/
+      /* Newsletter container */
+      .newsletter.container {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* centers horizontally */
+        justify-content: center; /* centers vertically */
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto;
+        min-height: 300px; /* adjust depending on how tall you want the section */
+        padding: 40px 20px;
+      }
+
+      /* Input & button inline */
+      .newsletter .input {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        max-width: 500px;
+        margin-top: 16px;
+      }
+
+      .newsletter .input input {
+        flex: 1;
+        padding: 10px 14px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+      }
+
+      .newsletter .input .btn {
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .input {
+        display: flex;
+        gap: 10px;
+      }
+      .input input {
+        flex: 1;
+        padding: 14px 16px;
+        border-radius: 999px;
+        border: 1px solid color-mix(in oklab, var(--text), transparent 80%);
+        background: var(--surface);
+        color: var(--text);
+      }
+
+      /* Footer */
+      footer {
+        padding: 40px 0 60px;
+        border-top: 1px solid color-mix(in oklab, var(--text), transparent 90%);
+        background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.15));
+      }
+      .f-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 26px;
+      }
+      .f-col h4 {
+        margin: 0 0 10px;
+      }
+      .subtle {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* Back to top */
+      .to-top {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        padding: 12px 16px;
+        border-radius: 999px;
+        background: var(--elev);
+        border: 1px solid color-mix(in oklab, var(--text), transparent 85%);
+        box-shadow: var(--shadow-1);
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+        transition: 0.3s;
+      }
+      .to-top.show {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      /* Reveal animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .reveal.show {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Mobile */
+      @media (max-width: 960px) {
+        .nav-links {
+          display: none;
+        }
+        .menu-btn {
+          display: inline-flex;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .f-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .f-grid {
+          grid-template-columns: 1fr;
+        }
+        .brand__logo {
+          width: 36px;
+          height: 36px;
+        }
+      }
+
+      /* Respect reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress" id="progress"></div>
+    <header class="nav">
+      <div class="container nav-wrap">
+        <a class="brand" href="#top" aria-label="Nazma Fashions Home">
+          <!-- Replace the block below with your logo image -->
+          <!-- <div class="brand__logo" aria-hidden="true">NF</div> -->
+          <div class="brand__logo" aria-hidden="true">
+            <img src="products/product1.png" alt="Brand Logo" />
+          </div>
+
+          <div>
+            <div class="brand__name">Nazma Fashions</div>
+            <div class="tagline">Crafted for You, Inspired by Stars</div>
+          </div>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#featured">Featured</a>
+          <a href="#stories">Stories</a>
+          <a href="#newsletter">Newsletter</a>
+          <button
+            class="btn ghost"
+            id="themeToggle"
+            aria-pressed="false"
+            aria-label="Toggle theme"
+          >
+            Toggle Theme
+          </button>
+          <a class="btn" href="#shop" aria-label="Shop Nazma Fashions"
+            >Shop Now</a
+          >
+        </nav>
+        <button
+          class="btn ghost menu-btn"
+          id="openMenu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          Menu
+        </button>
+      </div>
+      <div id="mobileMenu" hidden>
+        <div
+          class="container"
+          style="padding: 10px 0 18px; display: grid; gap: 10px"
+        >
+          <a href="#featured">Featured</a>
+          <a href="#stories">Stories</a>
+          <a href="#newsletter">Newsletter</a>
+          <a class="btn" href="#shop">Shop Now</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero container">
+        <div class="hero-grid">
+          <div class="reveal">
+            <span class="eyebrow">New • Journal</span>
+            <h1>Stories that style your life.</h1>
+            <p>
+              Discover fashion edits, jewellery guides, and home décor
+              inspirations from Nazma Fashions. Curated looks, care tips, and
+              behind‑the‑scenes craftsmanship — all in one beautiful read.
+            </p>
+            <div style="display: flex; gap: 10px; margin-top: 18px">
+              <a class="btn" href="#featured">Explore Featured</a>
+              <a class="btn ghost" href="#stories">Latest Posts</a>
+            </div>
+          </div>
+          <div class="hero-card reveal" aria-label="Featured hero visual">
+            <!-- Replace this div with your own hero image -->
+            <div class="hero-img">
+              <img src="./products/product1.png" alt="" />
+            </div>
+            <div class="hero-meta">
+              <span class="chip">5 min read</span>
+              <span>•</span>
+              <span>Updated today</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured -->
+      <section id="featured" class="featured container">
+        <div class="feature-grid">
+          <article class="card reveal">
+            <img
+              class="cover"
+              src="assets/featured-1.jpg"
+              alt="Featured Nazma Fashions editorial"
+              loading="lazy"
+            />
+            <div class="chip" style="margin-top: 12px">
+              Editorial • Style Guide
+            </div>
+            <h2 class="title">
+              The Capsule Wardrobe: 12 Pieces for Effortless Elegance
+            </h2>
+            <p class="excerpt">
+              Build a timeless closet with silhouettes that move from day to
+              night. We’ve combined premium fabrics, functional cuts, and
+              signature Nazma finishes.
+            </p>
+            <div class="meta">
+              <span>By Team Nazma</span>•<time datetime="2025-08-30"
+                >Aug 30, 2025</time
+              >
+            </div>
+          </article>
+          <aside class="card reveal">
+            <h3 style="margin: 6px 0 12px">Trending Reads</h3>
+            <div style="display: grid; gap: 14px">
+              <a class="chip" href="#">Jewellery Care 101</a>
+              <a class="chip" href="#">Decorating with Neutrals</a>
+              <a class="chip" href="#">Festive Lookbook 2025</a>
+              <a class="chip" href="#">Behind the Label: Craft</a>
+            </div>
+            <div style="margin-top: 18px" class="subtle">
+              More soon. Add your links or keep static for now.
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Posts -->
+      <!-- Posts -->
+      <section id="stories" class="posts container">
+        <h3 style="margin: 0 0 14px" class="reveal">Latest Stories</h3>
+        <div class="grid">
+          <!-- Card 1 -->
+          <article class="card reveal">
+            <a
+              href="product1.html"
+              style="color: inherit; text-decoration: none"
+            >
+              <img
+                class="cover"
+                src="assets/post-1.jpg"
+                alt="Nazma jewellery close-up"
+                loading="lazy"
+              />
+              <h4 class="title">How to Layer Necklaces like a Stylist</h4>
+              <p class="excerpt">
+                Lengths, textures, and pendants — a simple 3-step guide to
+                stacking shine without the tangle.
+              </p>
+              <div class="meta">
+                <span>3 min read</span>•<time datetime="2025-08-25"
+                  >Aug 25, 2025</time
+                >
+              </div>
+            </a>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card reveal">
+            <a
+              href="product1.html"
+              style="color: inherit; text-decoration: none"
+            >
+              <img
+                class="cover"
+                src="assets/post-2.jpg"
+                alt="Nazma home décor setup"
+                loading="lazy"
+              />
+              <h4 class="title">Styling a Calm Corner at Home</h4>
+              <p class="excerpt">
+                Create a serene nook with textiles, warm light, and a touch of
+                metallic accents.
+              </p>
+              <div class="meta">
+                <span>4 min read</span>•<time datetime="2025-08-22"
+                  >Aug 22, 2025</time
+                >
+              </div>
+            </a>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card reveal">
+            <a
+              href="product1.html"
+              style="color: inherit; text-decoration: none"
+            >
+              <img
+                class="cover"
+                src="assets/post-3.jpg"
+                alt="Nazma fabric swatches"
+                loading="lazy"
+              />
+              <h4 class="title">
+                Fabric Focus: Breathable Drapes for Indian Weather
+              </h4>
+              <p class="excerpt">
+                From cotton-silk blends to linen, explore our picks for comfort
+                without compromising luxury.
+              </p>
+              <div class="meta">
+                <span>6 min read</span>•<time datetime="2025-08-18"
+                  >Aug 18, 2025</time
+                >
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Newsletter -->
+      <section
+        id="newsletter"
+        class="newsletter container reveal"
+        aria-labelledby="nl-heading"
+      >
+        <h3 id="nl-heading">Join the Nazma Journal</h3>
+        <p>
+          Get new posts, product drops, and exclusive offers. No spam — only
+          beautiful updates.
+        </p>
+        <form
+          class="input"
+          onsubmit="event.preventDefault(); alert('Thanks for subscribing!');"
+        >
+          <label for="email" class="sr-only">Email address</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="Enter your email"
+            required
+          />
+          <button class="btn" type="submit">Subscribe</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container f-grid">
+        <div class="f-col">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              margin-bottom: 10px;
+            "
+          >
+            <!-- <div class="brand__logo">NF</div> -->
+            <div class="brand__logo" aria-hidden="true">
+              <img src="products/product1.png" alt="Brand Logo" />
+            </div>
+            <div>
+              <div class="brand__name">Nazma Fashions</div>
+              <div class="tagline">Crafted for You, Inspired by Stars</div>
+            </div>
+          </div>
+          <p class="subtle">
+            © <span id="year"></span> Nazma Fashions. All rights reserved.
+          </p>
+        </div>
+        <div class="f-col">
+          <h4>Explore</h4>
+          <div class="subtle" style="display: grid; gap: 8px">
+            <a href="#featured">Featured</a>
+            <a href="#stories">Stories</a>
+            <a href="#newsletter">Newsletter</a>
+            <a href="#shop">Shop</a>
+          </div>
+        </div>
+        <div class="f-col">
+          <h4>Contact</h4>
+          <div class="subtle" style="display: grid; gap: 8px">
+            <a href="mailto:hello@nazmafashions.com">hello@nazmafashions.com</a>
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <button id="toTop" class="to-top" aria-label="Back to top">↑</button>
+
+    <script>
+      // Mobile menu toggle
+      const openMenu = document.getElementById("openMenu");
+      const mobileMenu = document.getElementById("mobileMenu");
+      openMenu?.addEventListener("click", () => {
+        const expanded = openMenu.getAttribute("aria-expanded") === "true";
+        openMenu.setAttribute("aria-expanded", String(!expanded));
+        mobileMenu.hidden = expanded;
+      });
+
+      // Theme toggle
+      const themeToggle = document.getElementById("themeToggle");
+      const applyTheme = (mode) =>
+        document.documentElement.setAttribute("data-theme", mode);
+      const saved = localStorage.getItem("nf-theme");
+      if (saved) applyTheme(saved);
+      themeToggle?.addEventListener("click", () => {
+        const current =
+          document.documentElement.getAttribute("data-theme") || "dark";
+        const next = current === "dark" ? "light" : "dark";
+        applyTheme(next);
+        localStorage.setItem("nf-theme", next);
+        themeToggle.setAttribute("aria-pressed", String(next === "light"));
+      });
+
+      // Reading progress bar
+      const progress = document.getElementById("progress");
+      const onScroll = () => {
+        const h = document.documentElement;
+        const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight);
+        progress.style.transform = `scaleX(${scrolled})`;
+        // Back to top button
+        if (window.scrollY > 400) toTop.classList.add("show");
+        else toTop.classList.remove("show");
+      };
+      document.addEventListener("scroll", onScroll, { passive: true });
+
+      // Reveal on view
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("show");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      // Back to top
+      const toTop = document.getElementById("toTop");
+      toTop.addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: "smooth" })
+      );
+
+      // Year
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- Instructions to integrate your assets:
+    - Replace NF squares with your logo <img src="assets/logo.svg" alt="Nazma Fashions" width="42" height="42" />
+    - Swap hero and post images in /assets/
+    - Keep content static or link real posts later
+  --></body>
+</html>
